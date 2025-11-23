@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="360" viewBox="0 0 1600 360" font-family="Inter, 'Segoe UI', sans-serif">
+  <defs>
+    <style>
+      .stage-box {
+        rx: 18;
+        ry: 18;
+        stroke-width: 3;
+        fill: #ffffff;
+      }
+      .title {
+        font-size: 20px;
+        font-weight: 700;
+      }
+      .desc {
+        font-size: 14px;
+        fill: #374151;
+      }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1600" height="360" fill="#f8fafc"/>
+  <text x="800" y="40" text-anchor="middle" font-weight="700" font-size="26" fill="#111827">
+    Quantum Machine Learning Pipeline for Big Data Threat Detection
+  </text>
+
+  <g transform="translate(70,90)">
+    <g id="stage1">
+      <rect class="stage-box" x="0" y="0" width="150" height="180" fill="#dbeafe" stroke="#60a5fa"/>
+      <text class="title" x="75" y="40" text-anchor="middle" fill="#1d4ed8">Data Ingestion</text>
+      <text class="desc" x="75" y="80" text-anchor="middle">
+        High-volume logs,
+      </text>
+      <text class="desc" x="75" y="102" text-anchor="middle">
+        telemetry & events
+      </text>
+    </g>
+
+    <g id="stage2" transform="translate(200,0)">
+      <rect class="stage-box" x="0" y="0" width="160" height="180" fill="#f3f4f6" stroke="#9ca3af"/>
+      <text class="title" x="80" y="40" text-anchor="middle" fill="#111827">Classical Preprocessing</text>
+      <text class="desc" x="80" y="80" text-anchor="middle">
+        Normalization &
+      </text>
+      <text class="desc" x="80" y="102" text-anchor="middle">
+        feature engineering
+      </text>
+    </g>
+
+    <g id="stage3" transform="translate(420,0)">
+      <rect class="stage-box" x="0" y="0" width="160" height="180" fill="#ede9fe" stroke="#a78bfa"/>
+      <text class="title" x="80" y="40" text-anchor="middle" fill="#6b21a8">Quantum Feature Mapping</text>
+      <text class="desc" x="80" y="80" text-anchor="middle">
+        Hilbert-space
+      </text>
+      <text class="desc" x="80" y="102" text-anchor="middle">
+        encoding
+      </text>
+    </g>
+
+    <g id="stage4" transform="translate(640,0)">
+      <rect class="stage-box" x="0" y="0" width="160" height="180" fill="#e0e7ff" stroke="#818cf8"/>
+      <text class="title" x="80" y="40" text-anchor="middle" fill="#4338ca">QML Model</text>
+      <text class="desc" x="80" y="80" text-anchor="middle">
+        QSVM · QNN · QPCA
+      </text>
+      <text class="desc" x="80" y="102" text-anchor="middle">
+        Variational circuits
+      </text>
+    </g>
+
+    <g id="stage5" transform="translate(860,0)">
+      <rect class="stage-box" x="0" y="0" width="160" height="180" fill="#f3e8ff" stroke="#c084fc"/>
+      <text class="title" x="80" y="40" text-anchor="middle" fill="#6d28d9">Quantum Measurement</text>
+      <text class="desc" x="80" y="80" text-anchor="middle">
+        Expectation values
+      </text>
+      <text class="desc" x="80" y="102" text-anchor="middle">
+        Pauli observables
+      </text>
+    </g>
+
+    <g id="stage6" transform="translate(1080,0)">
+      <rect class="stage-box" x="0" y="0" width="160" height="180" fill="#f3f4f6" stroke="#9ca3af"/>
+      <text class="title" x="80" y="40" text-anchor="middle" fill="#111827">Classical Post-processing</text>
+      <text class="desc" x="80" y="80" text-anchor="middle">
+        Confidence scoring &
+      </text>
+      <text class="desc" x="80" y="102" text-anchor="middle">
+        de-quantization
+      </text>
+    </g>
+
+    <g id="stage7" transform="translate(1300,0)">
+      <rect class="stage-box" x="0" y="0" width="160" height="180" fill="#fee2e2" stroke="#f87171"/>
+      <text class="title" x="80" y="40" text-anchor="middle" fill="#b91c1c">Security Classification</text>
+      <text class="desc" x="80" y="80" text-anchor="middle">
+        Intrusion · Malware
+      </text>
+      <text class="desc" x="80" y="102" text-anchor="middle">
+        Zero-day anomaly
+      </text>
+    </g>
+  </g>
+
+  <g stroke="#3b82f6" stroke-width="4" fill="none" marker-end="url(#arrowhead)">
+    <line x1="220" y1="180" x2="270" y2="180"/>
+    <line x1="430" y1="180" x2="490" y2="180"/>
+    <line x1="650" y1="180" x2="710" y2="180"/>
+    <line x1="870" y1="180" x2="930" y2="180"/>
+    <line x1="1090" y1="180" x2="1150" y2="180"/>
+    <line x1="1310" y1="180" x2="1370" y2="180"/>
+  </g>
+
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" fill="#3b82f6">
+      <path d="M0,0 L10,5 L0,10 Z"/>
+    </marker>
+  </defs>
+</svg>
+

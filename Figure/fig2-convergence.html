@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Figure 2 · Quantum-AI Convergence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      font-family: "Inter", "Segoe UI", sans-serif;
+      color: #0f172a;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #f1f5f9;
+      padding: 32px;
+    }
+    .canvas {
+      width: min(1400px, 100%);
+      background: #fff;
+      padding: 48px;
+      border-radius: 32px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      box-shadow: 0 25px 80px rgba(15, 23, 42, 0.08);
+    }
+    h1 {
+      text-align: center;
+      font-size: 2.4rem;
+      margin-bottom: 48px;
+    }
+    .venn {
+      position: relative;
+      height: 540px;
+    }
+    .circle {
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 32px;
+    }
+    .circle h3 {
+      margin: 0 0 8px;
+      font-size: 1.3rem;
+    }
+    .circle p {
+      margin: 0;
+      font-size: 1rem;
+      color: #334155;
+    }
+    .center-card {
+      position: absolute;
+      top: 200px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 480px;
+      padding: 32px 28px;
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 24px;
+      text-align: center;
+      border: 1px solid rgba(248, 250, 252, 0.25);
+    }
+    .center-card h2 {
+      margin: 0 0 10px;
+      font-size: 1.5rem;
+    }
+    .center-card p {
+      margin: 0;
+      font-size: 1rem;
+      color: #cbd5f5;
+    }
+    @media (max-width: 900px) {
+      .venn {
+        height: auto;
+        display: grid;
+        gap: 24px;
+      }
+      .circle,
+      .center-card {
+        position: static;
+        transform: none;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <h1>Quantum-AI Convergence Framework</h1>
+    <div class="venn">
+      <div class="circle" style="background:#c7d2fe; left: 120px; top: 80px; box-shadow: 0 20px 40px rgba(79, 70, 229, 0.25);">
+        <div>
+          <h3>Quantum Computing</h3>
+          <p>Speedups · QKD · Quantum sampling</p>
+        </div>
+      </div>
+      <div class="circle" style="background:#bfdbfe; right: 120px; top: 80px; box-shadow: 0 20px 40px rgba(37, 99, 235, 0.25);">
+        <div>
+          <h3>AI / Machine Learning</h3>
+          <p>Adaptivity · Learning · Automation</p>
+        </div>
+      </div>
+      <div class="circle" style="background:#fde68a; left: 220px; bottom: 80px; box-shadow: 0 20px 40px rgba(217, 119, 6, 0.25);">
+        <div>
+          <h3>Big Data Analytics</h3>
+          <p>Scale · Variety · Real-time velocity</p>
+        </div>
+      </div>
+      <div class="circle" style="background:#fecdd3; right: 220px; bottom: 80px; box-shadow: 0 20px 40px rgba(190, 24, 93, 0.25);">
+        <div>
+          <h3>Cybersecurity</h3>
+          <p>Protection · Threat intelligence</p>
+        </div>
+      </div>
+      <div class="center-card">
+        <h2>Quantum-AI-Inspired Cybersecurity</h2>
+        <p>End-to-end quantum-safe, AI-driven threat detection at big data scale.</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+

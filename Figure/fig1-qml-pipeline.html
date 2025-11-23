@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Figure 1 · Quantum ML Pipeline</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #0f172a;
+    }
+    body {
+      margin: 0;
+      padding: 48px;
+      background: #f8fafc;
+      display: flex;
+      justify-content: center;
+    }
+    .canvas {
+      max-width: 1600px;
+      background: #fff;
+      border-radius: 32px;
+      padding: 48px;
+      box-shadow: 0 20px 60px rgba(15, 23, 42, 0.08);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+    }
+    h1 {
+      text-align: center;
+      font-size: 2.2rem;
+      margin-bottom: 40px;
+      color: #111827;
+    }
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 32px;
+      align-items: stretch;
+      position: relative;
+    }
+    .pipeline::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: repeating-linear-gradient(90deg, #c7d2fe 0 60px, transparent 60px 80px);
+      opacity: 0.4;
+      pointer-events: none;
+    }
+    .stage {
+      border-radius: 24px;
+      padding: 28px 36px 28px 28px;
+      background: #f8fafc;
+      border: 2px solid rgba(148, 163, 184, 0.4);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      overflow: visible;
+      outline: 1px dashed rgba(99, 102, 241, 0.35);
+      outline-offset: -14px;
+    }
+    .stage h3 {
+      margin: 0;
+      font-size: 1.15rem;
+      color: #0f172a;
+      letter-spacing: -0.01em;
+    }
+    .stage .meta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #475569;
+    }
+    .stage .meta span {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.06);
+      font-weight: 600;
+    }
+    .stage p {
+      display: none;
+    }
+    ul {
+      display: none;
+    }
+    .icons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .icons span {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.05);
+      font-weight: 600;
+      color: #1e293b;
+      font-size: 0.9rem;
+    }
+    .icons span b {
+      font-size: 1.2rem;
+    }
+    .stage::after {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border-radius: 20px;
+      border: 1px dashed rgba(99, 102, 241, 0.3);
+      pointer-events: none;
+    }
+    .stage::before {
+      content: "";
+      position: absolute;
+      right: -36px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 60px;
+      height: 6px;
+      background: #818cf8;
+      border-radius: 999px;
+      box-shadow: 0 0 0 6px rgba(129, 140, 248, 0.15);
+    }
+    .stage::after {
+      content: "";
+      position: absolute;
+      right: -36px;
+      top: 50%;
+      transform: translateY(-50%) translateX(48px);
+      width: 0;
+      height: 0;
+      border-top: 10px solid transparent;
+      border-bottom: 10px solid transparent;
+      border-left: 14px solid #6366f1;
+    }
+    .stage:last-child::before {
+      display: none;
+    }
+    .stage[data-variant="primary"] {
+      background: #dbeafe;
+      border-color: #60a5fa;
+    }
+    .stage[data-variant="indigo"] {
+      background: #e0e7ff;
+      border-color: #818cf8;
+    }
+    .stage[data-variant="purple"] {
+      background: #f3e8ff;
+      border-color: #c084fc;
+    }
+    .stage[data-variant="red"] {
+      background: #fee2e2;
+      border-color: #f87171;
+    }
+    @media (max-width: 900px) {
+      body {
+        padding: 32px 16px;
+      }
+      .pipeline {
+        grid-template-columns: 1fr;
+      }
+      .stage::after {
+        display: none;
+      }
+      .stage::before {
+        right: 50%;
+        left: 50%;
+        top: auto;
+        bottom: -40px;
+        width: 6px;
+        height: 60px;
+        transform: translate(-50%, 0);
+      }
+      .stage::after {
+        right: 50%;
+        left: auto;
+        top: auto;
+        bottom: -40px;
+        transform: translate(50%, 48px);
+        border-left: 10px solid transparent;
+        border-right: 10px solid transparent;
+        border-top: 14px solid #6366f1;
+        border-bottom: none;
+      }
+      .stage:last-child::before,
+      .stage:last-child::after {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="canvas">
+    <h1>Quantum Machine Learning Pipeline for Big Data Threat Detection</h1>
+    <section class="pipeline">
+      <article class="stage" data-variant="primary">
+        <h3>Data Ingestion</h3>
+        <div class="meta">
+          <span>Sources</span>
+          <span>100+ GB/s</span>
+        </div>
+        <div class="icons">
+          <span><b>🛰️</b>SIEM</span>
+          <span><b>🌐</b>Edge/OT</span>
+          <span><b>☁️</b>Cloud</span>
+          <span><b>🌀</b>Kafka/Pulsar</span>
+        </div>
+      </article>
+      <article class="stage">
+        <h3>Classical Preprocessing</h3>
+        <div class="meta">
+          <span>Latency &lt; 40 ms</span>
+          <span>GPU/CPU</span>
+        </div>
+        <div class="icons">
+          <span><b>🧮</b>PCA</span>
+          <span><b>📊</b>Feature store</span>
+          <span><b>🧹</b>Outliers</span>
+          <span><b>⚙️</b>GPU/CPU</span>
+        </div>
+      </article>
+      <article class="stage" data-variant="purple">
+        <h3>Quantum Feature Mapping</h3>
+        <div class="meta">
+          <span>Encoding</span>
+          <span>n<sub>q</sub> ≤ 12</span>
+        </div>
+        <div class="icons">
+          <span><b>🔗</b>Amplitude</span>
+          <span><b>🎛️</b>Basis</span>
+          <span><b>🧠</b>Schedulers</span>
+          <span><b>⚡</b>ETL</span>
+        </div>
+      </article>
+      <article class="stage" data-variant="indigo">
+        <h3>QML Model</h3>
+        <div class="meta">
+          <span>VQCs</span>
+          <span>Ansatz depth ≤ 40</span>
+        </div>
+        <div class="icons">
+          <span><b>⚙️</b>QSVM</span>
+          <span><b>🧩</b>QNN</span>
+          <span><b>🔍</b>QPCA</span>
+          <span><b>♻️</b>Hybrid opt</span>
+        </div>
+      </article>
+      <article class="stage" data-variant="purple">
+        <h3>Quantum Measurement</h3>
+        <div class="meta">
+          <span>Shots 1k-10k</span>
+          <span>⟨Ĥ⟩</span>
+        </div>
+        <div class="icons">
+          <span><b>📈</b>⟨Ĥ⟩</span>
+          <span><b>🧭</b>Pauli sets</span>
+          <span><b>🌫️</b>Error fix</span>
+          <span><b>🪞</b>Shadows</span>
+        </div>
+      </article>
+      <article class="stage">
+        <h3>Classical Post-processing</h3>
+        <div class="meta">
+          <span>Latency &lt; 80 ms</span>
+          <span>Explainability</span>
+        </div>
+        <div class="icons">
+          <span><b>🗳️</b>Ensemble</span>
+          <span><b>🎯</b>Calibration</span>
+          <span><b>📉</b>Drift</span>
+          <span><b>🕒</b>SLA</span>
+        </div>
+      </article>
+      <article class="stage" data-variant="red">
+        <h3>Security Classification</h3>
+        <div class="meta">
+          <span>SOAR</span>
+          <span>Alerts</span>
+        </div>
+        <div class="icons">
+          <span><b>🚨</b>Alerts</span>
+          <span><b>🤖</b>SOAR</span>
+          <span><b>🛡️</b>IOC</span>
+          <span><b>📟</b>Tickets</span>
+        </div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
+

@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900" font-family="Inter, 'Segoe UI', sans-serif">
+  <rect width="1400" height="900" fill="#f0fdf4"/>
+  <text x="700" y="70" text-anchor="middle" font-size="34" font-weight="700" fill="#064e3b">
+    Quantum-AI Security Operations Center (QAI-SOC) Reference Architecture
+  </text>
+  <text x="700" y="110" text-anchor="middle" font-size="18" fill="#065f46">
+    Three integrated layers: quantum-safe ingestion, quantum-AI processing, automated response
+  </text>
+
+  <defs>
+    <style>
+      .layer-title { font-size: 24px; font-weight: 700; fill: #065f46; }
+      .item-title { font-size: 18px; font-weight: 600; fill: #064e3b; }
+      .item-desc { font-size: 15px; fill: #065f46; }
+      .layer-box { stroke: #14b8a6; stroke-width: 3; fill: #ecfdf5; rx: 24; ry: 24; }
+      .card { stroke: #0d9488; stroke-width: 2; fill: #ffffff; rx: 16; ry: 16; }
+    </style>
+  </defs>
+
+  <!-- Layer 1 -->
+  <g transform="translate(100,150)">
+    <rect class="layer-box" width="1200" height="210"/>
+    <text class="layer-title" x="600" y="40" text-anchor="middle">Layer 1 · Quantum-Safe Telemetry Ingestion</text>
+
+    <g transform="translate(60,70)">
+      <rect class="card" width="300" height="120"/>
+      <text class="item-title" x="150" y="40" text-anchor="middle">PQC-Protected Collectors</text>
+      <text class="item-desc" x="150" y="70" text-anchor="middle">Kyber/Dilithium APIs</text>
+      <text class="item-desc" x="150" y="94" text-anchor="middle">Streaming ingest nodes</text>
+    </g>
+
+    <g transform="translate(420,70)">
+      <rect class="card" width="300" height="120"/>
+      <text class="item-title" x="150" y="40" text-anchor="middle">Quantum-Safe Transport</text>
+      <text class="item-desc" x="150" y="70" text-anchor="middle">QKD-derived session keys</text>
+      <text class="item-desc" x="150" y="94" text-anchor="middle">Secure overlay network</text>
+    </g>
+
+    <g transform="translate(780,70)">
+      <rect class="card" width="300" height="120"/>
+      <text class="item-title" x="150" y="40" text-anchor="middle">Telemetry Normalization</text>
+      <text class="item-desc" x="150" y="70" text-anchor="middle">Schema alignment & filtering</text>
+      <text class="item-desc" x="150" y="94" text-anchor="middle">Feature extraction buffers</text>
+    </g>
+  </g>
+
+  <!-- connectors -->
+  <g stroke="#0d9488" stroke-width="4" marker-end="url(#arrowhead)">
+    <line x1="700" y1="370" x2="700" y2="420"/>
+    <line x1="700" y1="610" x2="700" y2="660"/>
+  </g>
+
+  <!-- Layer 2 -->
+  <g transform="translate(100,420)">
+    <rect class="layer-box" width="1200" height="210" fill="#ecfeff"/>
+    <text class="layer-title" x="600" y="40" text-anchor="middle">Layer 2 · Quantum-AI Threat Analytics</text>
+
+    <g transform="translate(60,70)">
+      <rect class="card" width="320" height="120"/>
+      <text class="item-title" x="160" y="40" text-anchor="middle">Hybrid Feature Encoding</text>
+      <text class="item-desc" x="160" y="70" text-anchor="middle">Classical preprocessing +</text>
+      <text class="item-desc" x="160" y="94" text-anchor="middle">quantum feature maps</text>
+    </g>
+
+    <g transform="translate(420,70)">
+      <rect class="card" width="320" height="120"/>
+      <text class="item-title" x="160" y="40" text-anchor="middle">Variational QML Models</text>
+      <text class="item-desc" x="160" y="70" text-anchor="middle">QSVM · QNN · QPCA</text>
+      <text class="item-desc" x="160" y="94" text-anchor="middle">Hybrid optimization loops</text>
+    </g>
+
+    <g transform="translate(780,70)">
+      <rect class="card" width="320" height="120"/>
+      <text class="item-title" x="160" y="40" text-anchor="middle">Quantum-Safe Data Lake</text>
+      <text class="item-desc" x="160" y="70" text-anchor="middle">Encrypted feature store</text>
+      <text class="item-desc" x="160" y="94" text-anchor="middle">SWR & SOAR feeds</text>
+    </g>
+  </g>
+
+  <!-- Layer 3 -->
+  <g transform="translate(100,690)">
+    <rect class="layer-box" width="1200" height="210"/>
+    <text class="layer-title" x="600" y="40" text-anchor="middle">Layer 3 · Automated Response & Quantum-Secure Logging</text>
+
+    <g transform="translate(60,70)">
+      <rect class="card" width="320" height="120"/>
+      <text class="item-title" x="160" y="40" text-anchor="middle">Threat Scoring & Prioritization</text>
+      <text class="item-desc" x="160" y="70" text-anchor="middle">Risk index, SLA targets</text>
+      <text class="item-desc" x="160" y="94" text-anchor="middle">Explainable alerts</text>
+    </g>
+
+    <g transform="translate(420,70)">
+      <rect class="card" width="320" height="120"/>
+      <text class="item-title" x="160" y="40" text-anchor="middle">SOAR Playbooks</text>
+      <text class="item-desc" x="160" y="70" text-anchor="middle">Automated containment</text>
+      <text class="item-desc" x="160" y="94" text-anchor="middle">Multi-channel remediation</text>
+    </g>
+
+    <g transform="translate(780,70)">
+      <rect class="card" width="320" height="120"/>
+      <text class="item-title" x="160" y="40" text-anchor="middle">Quantum-Secure Logging</text>
+      <text class="item-desc" x="160" y="70" text-anchor="middle">Tamper-evident ledger</text>
+      <text class="item-desc" x="160" y="94" text-anchor="middle">Regulatory audit trail</text>
+    </g>
+  </g>
+
+  <defs>
+    <marker id="arrowhead" markerWidth="16" markerHeight="16" refX="8" refY="8" orient="auto" fill="#0d9488">
+      <path d="M0,0 L16,8 L0,16 Z"/>
+    </marker>
+  </defs>
+</svg>
+

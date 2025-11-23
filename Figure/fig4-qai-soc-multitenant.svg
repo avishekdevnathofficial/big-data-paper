@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="850" viewBox="0 0 1500 850" font-family="Inter, 'Segoe UI', sans-serif">
+  <rect width="1500" height="850" fill="#f8fafc"/>
+  <text x="750" y="70" text-anchor="middle" font-size="32" font-weight="700" fill="#1f2937">
+    QAI-SOC Multi-Tenant Cloud Security Architecture
+  </text>
+  <text x="750" y="110" text-anchor="middle" font-size="18" fill="#4b5563">
+    PQC/QKD protection, quantum-AI analytics, automated SOAR response
+  </text>
+
+  <defs>
+    <style>
+      .tenant-box { stroke: #6366f1; stroke-width: 2; fill: #eef2ff; rx: 20; ry: 20; }
+      .section-title { font-size: 20px; font-weight: 700; fill: #111827; }
+      .section-desc { font-size: 16px; fill: #374151; }
+      .component { stroke: #d1d5db; stroke-width: 2; fill: #ffffff; rx: 16; ry: 16; }
+      .component-title { font-size: 18px; font-weight: 600; fill: #0f172a; }
+      .component-desc { font-size: 15px; fill: #4b5563; }
+    </style>
+  </defs>
+
+  <!-- Tenants -->
+  <g transform="translate(70,170)">
+    <rect class="tenant-box" width="360" height="170"/>
+    <text class="section-title" x="180" y="40" text-anchor="middle">Tenant A</text>
+    <text class="section-desc" x="180" y="70" text-anchor="middle">IoT + OT telemetry</text>
+    <text class="section-desc" x="180" y="100" text-anchor="middle">Regional compliance rules</text>
+  </g>
+
+  <g transform="translate(70,360)">
+    <rect class="tenant-box" width="360" height="170" fill="#ede9fe" stroke="#8b5cf6"/>
+    <text class="section-title" x="180" y="40" text-anchor="middle">Tenant B</text>
+    <text class="section-desc" x="180" y="70" text-anchor="middle">Financial transactions</text>
+    <text class="section-desc" x="180" y="100" text-anchor="middle">Payment card telemetry</text>
+  </g>
+
+  <g transform="translate(70,550)">
+    <rect class="tenant-box" width="360" height="170" fill="#e0f2fe" stroke="#38bdf8"/>
+    <text class="section-title" x="180" y="40" text-anchor="middle">Tenant C</text>
+    <text class="section-desc" x="180" y="70" text-anchor="middle">Healthcare workloads</text>
+    <text class="section-desc" x="180" y="100" text-anchor="middle">PHI logging, HIPAA</text>
+  </g>
+
+  <!-- Ingestion arrows -->
+  <g stroke="#0ea5e9" stroke-width="4" marker-end="url(#arrowhead)">
+    <line x1="430" y1="255" x2="520" y2="255"/>
+    <line x1="430" y1="445" x2="520" y2="445"/>
+    <line x1="430" y1="635" x2="520" y2="635"/>
+  </g>
+
+  <!-- PQC and QKD section -->
+  <g transform="translate(520,200)">
+    <rect class="component" width="320" height="160" stroke="#0ea5e9"/>
+    <text class="component-title" x="160" y="40" text-anchor="middle">Quantum-Safe Collector Layer</text>
+    <text class="component-desc" x="160" y="70" text-anchor="middle">PQC API gateways + tokenization</text>
+    <text class="component-desc" x="160" y="100" text-anchor="middle">Tenant-isolated ingress queues</text>
+    <text class="component-desc" x="160" y="130" text-anchor="middle">Policy-aware rate limiting</text>
+  </g>
+
+  <g transform="translate(520,430)">
+    <rect class="component" width="320" height="160" stroke="#10b981" fill="#ecfdf5"/>
+    <text class="component-title" x="160" y="40" text-anchor="middle">QKD Key Orchestrator</text>
+    <text class="component-desc" x="160" y="70" text-anchor="middle">BB84/E91 links between regions</text>
+    <text class="component-desc" x="160" y="100" text-anchor="middle">Key seeding for PQC tunnels</text>
+    <text class="component-desc" x="160" y="130" text-anchor="middle">Entropy health monitoring</text>
+  </g>
+
+  <g stroke="#10b981" stroke-width="4" marker-end="url(#arrowhead)">
+    <line x1="840" y1="280" x2="950" y2="280"/>
+    <line x1="840" y1="510" x2="950" y2="510"/>
+  </g>
+
+  <!-- Processing core -->
+  <g transform="translate(950,170)">
+    <rect class="component" width="450" height="540" stroke="#0f766e" fill="#ffffff"/>
+    <text class="section-title" x="225" y="40" text-anchor="middle">Shared Quantum-AI Processing Fabric</text>
+
+    <g transform="translate(30,70)">
+      <rect class="component" width="390" height="110" stroke="#cbd5f5" fill="#f8fafc"/>
+      <text class="component-title" x="195" y="35" text-anchor="middle">Tenant-Aware Feature Isolation</text>
+      <text class="component-desc" x="195" y="65" text-anchor="middle">Logical workspaces · policy guardrails</text>
+      <text class="component-desc" x="195" y="90" text-anchor="middle">Differential privacy budgets</text>
+    </g>
+
+    <g transform="translate(30,200)">
+      <rect class="component" width="390" height="110" stroke="#a5b4fc" fill="#eef2ff"/>
+      <text class="component-title" x="195" y="35" text-anchor="middle">Variational QML Pods</text>
+      <text class="component-desc" x="195" y="65" text-anchor="middle">QSVM/QNN microservices</text>
+      <text class="component-desc" x="195" y="90" text-anchor="middle">Classical co-processors</text>
+    </g>
+
+    <g transform="translate(30,330)">
+      <rect class="component" width="390" height="110" stroke="#f87171" fill="#fef2f2"/>
+      <text class="component-title" x="195" y="35" text-anchor="middle">Anomaly & Risk Scoring Bus</text>
+      <text class="component-desc" x="195" y="65" text-anchor="middle">SWR caches · streaming inference</text>
+      <text class="component-desc" x="195" y="90" text-anchor="middle">Risk heatmaps per tenant</text>
+    </g>
+
+    <g transform="translate(30,460)">
+      <rect class="component" width="390" height="110" stroke="#fb7185" fill="#fff1f2"/>
+      <text class="component-title" x="195" y="35" text-anchor="middle">SOAR + Quantum-Secure Logging</text>
+      <text class="component-desc" x="195" y="65" text-anchor="middle">Automated playbooks & tickets</text>
+      <text class="component-desc" x="195" y="90" text-anchor="middle">QKD-sealed audit ledger</text>
+    </g>
+  </g>
+
+  <!-- Outputs -->
+  <g stroke="#f97316" stroke-width="4" marker-end="url(#arrowhead)">
+    <line x1="1200" y1="720" x2="1200" y2="780"/>
+  </g>
+
+  <g transform="translate(1030,780)">
+    <rect class="component" width="340" height="70" stroke="#fb923c" fill="#fff7ed"/>
+    <text class="component-title" x="170" y="45" text-anchor="middle">Tenant-Specific Threat Alerts & Mitigation</text>
+  </g>
+
+  <defs>
+    <marker id="arrowhead" markerWidth="16" markerHeight="16" refX="8" refY="8" orient="auto" fill="#0ea5e9">
+      <path d="M0,0 L16,8 L0,16 Z"/>
+    </marker>
+  </defs>
+</svg>
+

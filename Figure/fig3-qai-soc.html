@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Figure 3 · QAI-SOC Reference Architecture</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      font-family: "Inter", "Segoe UI", sans-serif;
+      color: #064e3b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 40px;
+      background: #ecfdf5;
+      display: flex;
+      justify-content: center;
+    }
+    .canvas {
+      width: min(1400px, 100%);
+      background: #ffffff;
+      border-radius: 32px;
+      padding: 48px;
+      border: 1px solid rgba(45, 212, 191, 0.4);
+      box-shadow: 0 35px 80px rgba(4, 120, 87, 0.12);
+    }
+    h1 {
+      text-align: center;
+      font-size: 2.3rem;
+      margin: 0 0 12px;
+    }
+    h2.subtitle {
+      text-align: center;
+      color: #0f766e;
+      font-weight: 500;
+      margin-bottom: 40px;
+    }
+    .layer {
+      border: 2px solid #14b8a6;
+      border-radius: 28px;
+      padding: 28px;
+      margin-bottom: 36px;
+      background: #ecfdf5;
+    }
+    .layer:nth-of-type(2) {
+      border-color: #0ea5e9;
+      background: #ecfeff;
+    }
+    .layer:nth-of-type(3) {
+      border-color: #f97316;
+      background: #fff7ed;
+    }
+    .layer-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 20px;
+      border: 1px solid rgba(13, 148, 136, 0.25);
+      box-shadow: 0 12px 28px rgba(15, 118, 110, 0.08);
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+      color: #065f46;
+    }
+    .card p {
+      margin: 0;
+      color: #0f766e;
+      font-size: 0.94rem;
+    }
+    .arrow {
+      width: 40px;
+      height: 40px;
+      margin: 12px auto;
+      border-radius: 50%;
+      color: #0f766e;
+      border: 2px dashed currentColor;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+    }
+    @media (max-width: 900px) {
+      body {
+        padding: 16px;
+      }
+      .canvas {
+        padding: 32px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <h1>Quantum-AI Security Operations Center (QAI-SOC)</h1>
+    <h2 class="subtitle">Layered reference architecture for quantum-safe telemetry, QML analytics, and automated SOAR response.</h2>
+
+    <section class="layer">
+      <div class="layer-title">Layer 1 · Quantum-Safe Telemetry Ingestion</div>
+      <div class="cards">
+        <article class="card">
+          <h3>PQC-Protected Collectors</h3>
+          <p>Kyber/Dilithium APIs · streaming ingest nodes · tokenization.</p>
+        </article>
+        <article class="card">
+          <h3>Quantum-Safe Transport</h3>
+          <p>QKD-derived session keys · secure overlay networks.</p>
+        </article>
+        <article class="card">
+          <h3>Telemetry Normalization</h3>
+          <p>Schema alignment, filtering, feature buffering.</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="arrow">↓</div>
+
+    <section class="layer">
+      <div class="layer-title">Layer 2 · Quantum-AI Threat Analytics</div>
+      <div class="cards">
+        <article class="card">
+          <h3>Hybrid Feature Encoding</h3>
+          <p>Classical preprocessing + quantum feature maps.</p>
+        </article>
+        <article class="card">
+          <h3>Variational QML Models</h3>
+          <p>QSVM · QNN · QPCA with hybrid optimization loops.</p>
+        </article>
+        <article class="card">
+          <h3>Quantum-Safe Data Lake</h3>
+          <p>Encrypted feature store · SWR/SIEM feeds.</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="arrow">↓</div>
+
+    <section class="layer">
+      <div class="layer-title">Layer 3 · Automated Response & Logging</div>
+      <div class="cards">
+        <article class="card">
+          <h3>Threat Scoring</h3>
+          <p>Risk indices, explainable analytics, SLA alignment.</p>
+        </article>
+        <article class="card">
+          <h3>SOAR Playbooks</h3>
+          <p>Automated containment, ticketing, orchestration.</p>
+        </article>
+        <article class="card">
+          <h3>Quantum-Secure Logging</h3>
+          <p>QKD-sealed audit trails and compliance storage.</p>
+        </article>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
+

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QAI-SOC Architecture</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* General Styles and Typography */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0; /* REMOVED PADDING HERE */
+        }
+        .container {
+            max-width: 900px; /* Increased max width */
+            width: 100%;
+            background: #fff;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 45px rgba(15, 23, 42, 0.08), 0 5px 15px rgba(15, 23, 42, 0.05);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            text-align: center;
+        }
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #111827;
+            margin-bottom: 40px;
+            line-height: 1.2;
+        }
+        
+        /* Architecture Flow Container */
+        .architecture-flow {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px; 
+        }
+        
+        /* Layer Box Styling (Enhanced Visuals) */
+        .layer-box {
+            border-radius: 18px;
+            padding: 28px 35px;
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12); 
+            border: 2px solid; 
+            width: 95%;
+            max-width: 700px;
+            text-align: left;
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+        .layer-box:hover {
+            transform: translateY(-8px); 
+            box-shadow: 0 18px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Layer Title and Icon */
+        .layer-box h2 {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-top: 0;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid; 
+        }
+        .layer-box h2 .icon {
+            width: 32px;
+            height: 32px;
+            stroke-width: 2.5; 
+        }
+        
+        /* List Item Styling */
+        .layer-box ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr; 
+            gap: 15px 25px;
+        }
+        .layer-box li {
+            font-size: 1.0rem;
+            color: #334155;
+            position: relative;
+            padding-left: 30px;
+            display: flex;
+            align-items: center;
+        }
+        .layer-box li .list-icon {
+            position: absolute;
+            left: 0;
+            width: 20px;
+            height: 20px;
+            stroke-width: 2;
+        }
+        
+        /* Special style for math notation for clarity */
+        .math-notation {
+            font-family: 'Georgia', serif; 
+            font-weight: bold;
+            font-style: italic;
+            white-space: nowrap; 
+        }
+
+        /* Layer Color Variants */
+        /* Layer 1: DATA - Blue */
+        .layer-box:nth-child(1) {
+            background: linear-gradient(135deg, #e0f7fa, #b2ebf2);
+            border-color: #00bcd4;
+        }
+        .layer-box:nth-child(1) h2 {
+            color: #0097a7;
+            border-bottom-color: #00bcd4;
+        }
+        .layer-box:nth-child(1) .list-icon { color: #00bcd4; }
+
+        /* Layer 2: PROCESSING - Indigo/Purple */
+        .layer-box:nth-child(3) {
+            background: linear-gradient(135deg, #f3e5f5, #e1bee7);
+            border-color: #9c27b0;
+        }
+        .layer-box:nth-child(3) h2 {
+            color: #7b1fa2;
+            border-bottom-color: #9c27b0;
+        }
+        .layer-box:nth-child(3) .list-icon { color: #9c27b0; }
+
+        /* Layer 3: RESPONSE - Orange/Red */
+        .layer-box:nth-child(5) {
+            background: linear-gradient(135deg, #fff3e0, #ffcc80);
+            border-color: #ff9800;
+        }
+        .layer-box:nth-child(5) h2 {
+            color: #f57c00;
+            border-bottom-color: #ff9800;
+        }
+        .layer-box:nth-child(5) .list-icon { color: #ff9800; }
+        
+        /* Arrow styles (IMAGE-BASED VECTOR ARROW) */
+        .arrow {
+            /* Set a standard size for the image/icon */
+            width: 36px;
+            height: 36px;
+            /* SVG Data URL for a heavy down-arrow icon (replaces CSS triangle) */
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="%2329b6f6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            margin: 0;
+            border: none;
+            box-shadow: none; /* Removed shadow for cleaner look */
+            z-index: 5;
+            transition: all 0.3s;
+        }
+        .arrow:hover {
+            /* Subtle interaction hint */
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 700px) {
+            .layer-box ul {
+                grid-template-columns: 1fr; 
+            }
+            .layer-box { max-width: 95%; }
+            h1 { font-size: 1.8rem; }
+            .layer-box h2 { font-size: 1.3rem; }
+            .layer-box li { font-size: 0.95rem; }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- SVG Icon Definitions (Lucide-like) -->
+    <svg style="display: none;">
+        <!-- Layer Icons -->
+        <symbol id="icon-data-stack" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2z"/><path d="M8 6h8"/><path d="M8 10h8"/><path d="M8 14h8"/><path d="M8 18h8"/></symbol>
+        <symbol id="icon-processor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M12 17v2M12 5v2M17 12h2M5 12h2"/></symbol>
+        <symbol id="icon-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></symbol>
+        
+        <!-- List Item Icons -->
+        <symbol id="icon-network" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M10 14l2 2 4-4"/></symbol>
+        <symbol id="icon-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+        <symbol id="icon-filter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3H2L10 12.44V19l4 2v-8.56L22 3z"/></symbol>
+        <symbol id="icon-quantum-gate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M5 12h14"/><circle cx="12" cy="12" r="3"/><path d="M19 12h2M3 12h2"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol>
+        <symbol id="icon-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01"/><path d="M6 18h.01"/></symbol>
+        <symbol id="icon-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+        <symbol id="icon-robot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v2"/><path d="M12 20v2"/><path d="M17 19h2M5 19h2"/><path d="M12 17a4 4 0 0 0 4-4v-3a4 4 0 0 0-8 0v3a4 4 0 0 0 4 4z"/><path d="M9 10h6"/></symbol>
+        <symbol id="icon-alert-triangle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+        <symbol id="icon-clipboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M10 11h4"/><path d="M10 15h4"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></symbol>
+    </svg>
+
+    <div class="container">
+        <h1>Quantum-AI Security Operations Center (QAI-SOC) Architecture</h1>
+        <div class="architecture-flow">
+            
+            <!-- Layer 1: Data Ingestion & Quantum-Safe Encoding -->
+            <div class="layer-box">
+                <h2>
+                    <svg class="icon" viewBox="0 0 24 24"><use href="#icon-data-stack"></use></svg>
+                    Layer 1: Data Ingestion & Quantum-Safe Encoding
+                </h2>
+                <ul>
+                    <li>
+                        <svg class="list-icon" viewBox="0 0 24 24"><use href="#icon-network"></use></svg>
+                        PQC-Protected Data Collectors
+                    </li>
+                    <li>
+                        <svg class="list-icon" viewBox="0 0 24 24"><use href="#icon-lock"></use></svg>
+                        Quantum-Safe Data Transmission (QKD/PQC Tunnels)
+                    </li>
+                    <li>
+                        <svg class="list-icon" viewBox="0 0 24 24"><use href="#icon-filter"></use></svg>
+                        Normalization and Data Filtering
+                    </li>
+                    <li>
+                        <svg class="list-icon" viewBox="0 0 24 24"><use href="#icon-processor"></use></svg>
+                        Classical Feature Engineering
+                    </li>
+                </ul>
+            </div>
+            <div class="arrow"></div>
+
+            <!-- Layer 2: Quantum-AI Processing & Threat Analytics -->
+            <div class="layer-box">
+                <h2>
+                    <svg class="icon" viewBox="0 0 24 24"><use href="#icon-processor"></use></svg>
+                    Layer 2: Quantum-AI Processing & Threat Analytics
+                </h2>
+                <ul>
+                    <li>
+                        <svg class="list-icon" viewBox="0 0 24 24"><use href="#icon-quantum-gate"></use></svg>
+                        Quantum Feature Mapping
+                    </li>
+                    <li>
+                        <svg class="list-icon" viewBox="0 0 24 24"><use href="#icon-server"></use></svg>
+                        Quantum ML Models (QSVM/VQC-QNN)
+                    </li>
+                    <li>
+                        <svg class="list-icon" viewBox="0 0 24 24"><use href="#icon-target"></use></svg>
+                        Hybrid Analytics & Threat Scoring (Noise Mitigation)
+                    </li>
+                    <li>
+                        <svg class="list-icon" viewBox="0 0 24 24"><use href="#icon-alert-triangle"></use></svg>
+                        Anomaly Detection & Classification
+                    </li>
+                </ul>
+            </div>
+            <div class="arrow"></div>
+
+            <!-- Layer 3: Automated Response & Quantum-Secure Logging -->
+            <div class="layer-box">
+                <h2>
+                    <svg class="icon" viewBox="0 0 24 24"><use href="#icon-shield"></use></svg>
+                    Layer 3: Automated Response & Quantum-Secure Logging
+                </h2>
+                <ul>
+                    <li>
+                        <svg class="list-icon" viewBox="0 0 24 24"><use href="#icon-robot"></use></svg>
+                        Automated Threat Mitigation Engine
+                    </li>
+                    <li>
+                        <svg class="list-icon" viewBox="0 0 24 24"><use href="#icon-clipboard"></use></svg>
+                        SOAR Integration & Ticketing
+                    </li>
+                    <li>
+                        <svg class="list-icon" viewBox="0 0 24 24"><use href="#icon-lock"></use></svg>
+                        Post-Quantum Secure Audit Logs (PQC Hashing)
+                    </li>
+                    <li>
+                        <svg class="list-icon" viewBox="0 0 24 24"><use href="#icon-shield"></use></svg>
+                        Feedback Loop for Model Retraining
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

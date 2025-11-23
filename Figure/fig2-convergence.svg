@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" font-family="Inter, 'Segoe UI', sans-serif">
+  <rect width="1200" height="600" fill="#f8fafc"/>
+  <text x="600" y="70" text-anchor="middle" font-size="32" font-weight="700" fill="#0f172a">
+    Quantum-AI Convergence Framework
+  </text>
+
+  <defs>
+    <style>
+      .circle-label {
+        font-size: 20px;
+        font-weight: 700;
+        fill: #0f172a;
+      }
+      .bullet {
+        font-size: 16px;
+        fill: #1f2937;
+      }
+    </style>
+  </defs>
+
+  <g opacity="0.85">
+    <circle cx="450" cy="260" r="190" fill="#bfdbfe"/>
+    <circle cx="750" cy="260" r="190" fill="#c7d2fe"/>
+    <circle cx="600" cy="380" r="190" fill="#fcd34d" fill-opacity="0.75"/>
+    <circle cx="600" cy="200" r="190" fill="#fed7aa" fill-opacity="0.8"/>
+  </g>
+
+  <g text-anchor="middle">
+    <text class="circle-label" x="450" y="170">Quantum Computing</text>
+    <text class="bullet" x="450" y="200">Speedups, QKD</text>
+
+    <text class="circle-label" x="750" y="170">AI / ML</text>
+    <text class="bullet" x="750" y="200">Adaptivity, learning</text>
+
+    <text class="circle-label" x="600" y="520">Big Data Analytics</text>
+    <text class="bullet" x="600" y="550">Scale, heterogeneity</text>
+
+    <text class="circle-label" x="600" y="90">Cybersecurity</text>
+    <text class="bullet" x="600" y="120">Protection, threats</text>
+  </g>
+
+  <g transform="translate(600,300)" text-anchor="middle">
+    <rect x="-220" y="-70" width="440" height="140" rx="20" fill="#0f172a" fill-opacity="0.85"/>
+    <text x="0" y="-10" font-size="20" font-weight="700" fill="#f8fafc">Quantum-AI-Inspired Cybersecurity in Big Data</text>
+    <text x="0" y="20" font-size="16" fill="#e5e7eb">End-to-end quantum-safe, AI-driven threat defense</text>
+  </g>
+</svg>
+

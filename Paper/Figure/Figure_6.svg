@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="800" viewBox="0 0 1400 800" font-family="Inter, 'Segoe UI', sans-serif">
+  <rect width="1400" height="800" fill="#f8fafc"/>
+  <text x="700" y="70" text-anchor="middle" font-size="32" font-weight="700" fill="#0f172a">
+    Scalability Comparison: Classical vs Quantum vs Hybrid Security
+  </text>
+  <text x="700" y="105" text-anchor="middle" font-size="18" fill="#475569">
+    Log-log view · X-axis: data volume (GB → EB) · Y-axis: compute time/cost
+  </text>
+
+  <!-- axes -->
+  <g transform="translate(160,160)">
+    <line x1="0" y1="0" x2="0" y2="500" stroke="#94a3b8" stroke-width="2"/>
+    <line x1="0" y1="500" x2="980" y2="500" stroke="#94a3b8" stroke-width="2"/>
+
+    <text transform="rotate(-90)" x="-410" y="-60" font-size="18" fill="#1f2937">
+      Compute Time / Cost (log scale)
+    </text>
+    <text x="430" y="550" font-size="18" fill="#1f2937">
+      Data Volume (log scale)
+    </text>
+
+    <!-- grid -->
+    <g stroke="#e2e8f0" stroke-dasharray="4 6">
+      <line x1="0" y1="100" x2="980" y2="100"/>
+      <line x1="0" y1="200" x2="980" y2="200"/>
+      <line x1="0" y1="300" x2="980" y2="300"/>
+      <line x1="0" y1="400" x2="980" y2="400"/>
+
+      <line x1="140" y1="0" x2="140" y2="500"/>
+      <line x1="280" y1="0" x2="280" y2="500"/>
+      <line x1="420" y1="0" x2="420" y2="500"/>
+      <line x1="560" y1="0" x2="560" y2="500"/>
+      <line x1="700" y1="0" x2="700" y2="500"/>
+      <line x1="840" y1="0" x2="840" y2="500"/>
+    </g>
+
+    <!-- labels -->
+    <g font-size="16" fill="#475569">
+      <text x="-10" y="10">10⁰</text>
+      <text x="-10" y="110">10¹</text>
+      <text x="-10" y="210">10²</text>
+      <text x="-10" y="310">10³</text>
+      <text x="-10" y="410">10⁴</text>
+    </g>
+
+    <g font-size="16" fill="#475569">
+      <text x="0" y="530">GB</text>
+      <text x="140" y="530">TB</text>
+      <text x="280" y="530">PB</text>
+      <text x="420" y="530">EB</text>
+      <text x="560" y="530">10 EB</text>
+      <text x="700" y="530">100 EB</text>
+      <text x="840" y="530">1 ZB</text>
+    </g>
+
+    <!-- classical curve -->
+    <path d="M0,420 C200,360 400,260 600,140 800,60 980,10 980,10"
+          fill="none" stroke="#ef4444" stroke-width="6"/>
+    <text x="820" y="70" fill="#b91c1c" font-size="18" font-weight="600">Classical Security · O(n²)</text>
+
+    <!-- quantum curve -->
+    <path d="M0,200 C200,190 400,180 600,170 800,160 980,150 980,150"
+          fill="none" stroke="#3b82f6" stroke-width="6"/>
+    <text x="650" y="180" fill="#1d4ed8" font-size="18" font-weight="600">Quantum (ideal) · O(log n)</text>
+    <text x="650" y="205" fill="#1d4ed8" font-size="15">NISQ limits (50-1,000 qubits)</text>
+
+    <!-- hybrid curve -->
+    <path d="M0,320 C200,300 400,260 600,220 800,200 980,180 980,180"
+          fill="none" stroke="#10b981" stroke-width="6"/>
+    <text x="600" y="240" fill="#047857" font-size="18" font-weight="600">Hybrid Quantum-Classical · O(n)</text>
+    <text x="600" y="265" fill="#047857" font-size="15">Practical near-term deployments</text>
+  </g>
+
+  <!-- annotations -->
+  <g font-size="16" fill="#1f2937">
+    <rect x="300" y="620" width="800" height="120" rx="20" ry="20" fill="#ffffff" stroke="#cbd5f5" stroke-width="2"/>
+    <text x="700" y="660" text-anchor="middle" font-weight="700">Key Takeaways</text>
+    <text x="700" y="690" text-anchor="middle">Classical: reliable but quadratic scaling · Quantum: theoretical advantage yet hardware-limited</text>
+    <text x="700" y="720" text-anchor="middle">Hybrid approaches partition workloads to balance speed, accuracy, and resource availability</text>
+  </g>
+</svg>
+

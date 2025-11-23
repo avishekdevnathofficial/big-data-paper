@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="900" viewBox="0 0 1500 900" font-family="Inter, 'Segoe UI', sans-serif">
+  <rect width="1500" height="900" fill="#fdf4ff"/>
+  <text x="750" y="70" text-anchor="middle" font-size="32" font-weight="700" fill="#581c87">
+    Quantum-Enhanced Federated Learning for Distributed Threat Intelligence
+  </text>
+  <text x="750" y="110" text-anchor="middle" font-size="18" fill="#6b21a8">
+    Local QML models → PQC-protected updates → Privacy-preserving aggregation → Shared intelligence
+  </text>
+
+  <defs>
+    <style>
+      .node { stroke: #d946ef; stroke-width: 3; fill: #f5d0fe; rx: 26; ry: 26; }
+      .node-title { font-size: 20px; font-weight: 700; fill: #701a75; }
+      .node-desc { font-size: 16px; fill: #6b21a8; }
+      .agg { stroke: #c4b5fd; stroke-width: 3; fill: #eef2ff; rx: 30; ry: 30; }
+      .badge { stroke: #fb7185; stroke-width: 2; fill: #fff1f2; rx: 16; ry: 16; }
+      .component-title { font-size: 18px; font-weight: 600; fill: #312e81; }
+      .component-desc { font-size: 15px; fill: #4338ca; }
+    </style>
+  </defs>
+
+  <!-- Nodes -->
+  <g transform="translate(80,220)">
+    <rect class="node" width="380" height="200"/>
+    <text class="node-title" x="190" y="50" text-anchor="middle">Node 1 · FinTech SOC</text>
+    <text class="node-desc" x="190" y="90" text-anchor="middle">Local data: fraud telemetry</text>
+    <text class="node-desc" x="190" y="120" text-anchor="middle">Quantum feature encoder</text>
+    <text class="node-desc" x="190" y="150" text-anchor="middle">QSVM anomaly model</text>
+  </g>
+
+  <g transform="translate(80,470)">
+    <rect class="node" width="380" height="200" fill="#fdf2f8" stroke="#ec4899"/>
+    <text class="node-title" x="190" y="50" text-anchor="middle">Node 2 · Healthcare SOC</text>
+    <text class="node-desc" x="190" y="90" text-anchor="middle">Local data: PHI access logs</text>
+    <text class="node-desc" x="190" y="120" text-anchor="middle">Hybrid QNN</text>
+    <text class="node-desc" x="190" y="150" text-anchor="middle">Quantum differential privacy</text>
+  </g>
+
+  <g transform="translate(1040,220)">
+    <rect class="node" width="380" height="200" fill="#e0f2fe" stroke="#38bdf8"/>
+    <text class="node-title" x="190" y="50" text-anchor="middle">Node N · Critical Infra</text>
+    <text class="node-desc" x="190" y="90" text-anchor="middle">Local data: OT sensor streams</text>
+    <text class="node-desc" x="190" y="120" text-anchor="middle">QAOA policy optimizer</text>
+    <text class="node-desc" x="190" y="150" text-anchor="middle">Noise-aware training</text>
+  </g>
+
+  <g transform="translate(1040,470)">
+    <rect class="node" width="380" height="200" fill="#d1fae5" stroke="#34d399"/>
+    <text class="node-title" x="190" y="50" text-anchor="middle">Edge Nodes / MSSPs</text>
+    <text class="node-desc" x="190" y="90" text-anchor="middle">Managed quantum services</text>
+    <text class="node-desc" x="190" y="120" text-anchor="middle">Homomorphic encryption</text>
+    <text class="node-desc" x="190" y="150" text-anchor="middle">Streaming updates</text>
+  </g>
+
+  <!-- Aggregation core -->
+  <g transform="translate(460,270)">
+    <rect class="agg" width="580" height="360"/>
+    <text class="node-title" x="290" y="50" text-anchor="middle">Quantum-Safe Federated Aggregator</text>
+    <text class="node-desc" x="290" y="90" text-anchor="middle">Secure enclave · PQC handshake · QKD key refresh</text>
+
+    <g transform="translate(60,120)">
+      <rect class="badge" width="460" height="80"/>
+      <text class="component-title" x="230" y="35" text-anchor="middle">Privacy-Preserving Aggregation</text>
+      <text class="component-desc" x="230" y="60" text-anchor="middle">Quantum differential privacy (ε, δ) budgets</text>
+    </g>
+
+    <g transform="translate(60,220)">
+      <rect class="badge" width="460" height="80" stroke="#2563eb" fill="#dbeafe"/>
+      <text class="component-title" x="230" y="35" text-anchor="middle">Model Fusion & Validation</text>
+      <text class="component-desc" x="230" y="60" text-anchor="middle">Consensus + drift checks + robustness scoring</text>
+    </g>
+  </g>
+
+  <!-- Output -->
+  <g transform="translate(520,660)">
+    <rect class="badge" width="460" height="120" stroke="#f97316" fill="#fff7ed"/>
+    <text class="component-title" x="230" y="40" text-anchor="middle">Global Threat Intelligence Feed</text>
+    <text class="component-desc" x="230" y="70" text-anchor="middle">Tenant-specific deltas, SOAR enrichment, risk heatmaps</text>
+  </g>
+
+  <!-- arrows -->
+  <defs>
+    <marker id="arrow" markerWidth="16" markerHeight="16" refX="8" refY="8" orient="auto" fill="#9333ea">
+      <path d="M0,0 L16,8 L0,16 Z"/>
+    </marker>
+  </defs>
+
+  <g stroke="#9333ea" stroke-width="4" fill="none" marker-end="url(#arrow)">
+    <line x1="460" y1="320" x2="460" y2="350"/>
+    <line x1="460" y1="530" x2="460" y2="560"/>
+    <line x1="1040" y1="320" x2="1040" y2="350"/>
+    <line x1="1040" y1="530" x2="1040" y2="560"/>
+    <line x1="750" y1="630" x2="750" y2="660"/>
+  </g>
+</svg>
+
